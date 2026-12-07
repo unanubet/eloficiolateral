@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<link href="https://fonts.googleapis.com/css2?family=Kranky&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px; background: #fdf8f4; color: #2a2a35; font-family: Lora, serif; }
+  main { max-width: 460px; margin: 0 auto; }
+  h1 { font-family: Kranky, serif; font-style: italic; color: #8f4a7a; margin: 0 0 4px; text-align: center; }
+  .valor { text-align: center; background: #f2d675; border: 2px dashed #8f4a7a; padding: 8px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .fecha { display: flex; gap: 10px; align-items: center; padding: 10px; margin-bottom: 8px; background: #fff; border: 2px solid #c075a8; }
+  .fecha input { width: 22px; height: 22px; accent-color: #8f4a7a; flex: none; }
+  .fecha small { display: block; }
+  .fecha.llena { opacity: .55; border-color: #b3c4d6; }
+  label.campo { display: block; margin: 14px 0 0; font-weight: 700; }
+  label.campo input { display: block; width: 100%; margin-top: 4px; padding: 10px; font: 16px Lora, serif; border: 2px solid #c075a8; }
+  button { width: 100%; margin-top: 18px; padding: 14px; background: #8f4a7a; color: #fdf8f4; border: 0; font: 700 18px Lora, serif; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  #aviso { margin-top: 14px; padding: 10px; background: #f2aed5; }
+  #aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Club de Crochet y Cahuín</h1>
+  <p class="valor"><strong>$48.000 por diciembre</strong> · materiales incluidos</p>
+  <form id="form">
+    <p>Marca las fechas a las que quieres venir.</p>
+    <fieldset id="fechas">Cargando fechas…</fieldset>
+    <label class="campo">Tu nombre<input id="nombre" required maxlength="100"></label>
+    <label class="campo">WhatsApp o correo<input id="contacto" required maxlength="100"></label>
+    <button id="boton" disabled>Inscribirme</button>
+  </form>
+  <p id="aviso" role="status"></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const error = () => {
+    $('aviso').textContent = 'Algo falló. Intenta otra vez o escríbeme por Instagram (@eloficiolateral).';
+    $('boton').disabled = false;
+  };
+
+  function pintar(fechas) {
+    $('fechas').textContent = fechas.length ? '' : 'No quedan fechas disponibles en diciembre.';
+    fechas.forEach((f) => {
+      const fila = document.createElement('label');
+      fila.className = 'fecha' + (f.cupos < 1 ? ' llena' : '');
+      const casilla = document.createElement('input');
+      casilla.type = 'checkbox';
+      casilla.value = f.id;
+      casilla.disabled = f.cupos < 1;
+      const texto = document.createElement('span');
+      const titulo = document.createElement('strong');
+      titulo.textContent = f.cuando;
+      const detalle = document.createElement('small');
+      detalle.textContent = f.titulo + ' · ' + (f.cupos < 1 ? 'cupos llenos' : f.cupos === 1 ? 'queda 1 cupo' : 'quedan ' + f.cupos + ' cupos');
+      texto.append(titulo, detalle);
+      fila.append(casilla, texto);
+      $('fechas').append(fila);
+    });
+    $('boton').disabled = !fechas.some((f) => f.cupos > 0);
+  }
+
+  const cargar = () => google.script.run.withSuccessHandler(pintar).withFailureHandler(error).obtenerFechas();
+
+  $('form').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const ids = [...document.querySelectorAll('#fechas input:checked')].map((c) => c.value);
+    if (!ids.length) { $('aviso').textContent = 'Marca al menos una fecha.'; return; }
+    $('boton').disabled = true;
+    $('aviso').textContent = 'Anotando…';
+    google.script.run
+      .withSuccessHandler((r) => {
+        $('aviso').textContent = r.mensaje;
+        if (r.ok) $('form').hidden = true; else cargar();
+      })
+      .withFailureHandler(error)
+      .inscribir({ nombre: $('nombre').value, contacto: $('contacto').value, ids });
+  });
+
+  cargar();
+</script>
+</body>
+</html>

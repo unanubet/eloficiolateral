@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Club de Crochet y Cahuín · Diciembre</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #fdf8f4; color: #2a2a35; font-family: serif; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    p { padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <p id="pronto">La inscripción se está preparando. Escríbeme por Instagram: @eloficiolateral</p>
+  <script>
+    // Pegar aquí la dirección que entrega Google al publicar el programa (termina en /exec).
+    const PROGRAMA = 'https://script.google.com/macros/s/AKfycbwbODJbJ_WlCw0VBl-32-o2Xo9DPs2-dIHfKuCuOAjF7n6DzDIwroURlFkj-EVQSlV__w/exec';
+    if (PROGRAMA) {
+      const marco = document.createElement('iframe');
+      marco.src = PROGRAMA;
+      marco.title = 'Inscripción Club de Crochet y Cahuín';
+      document.getElementById('pronto').replaceWith(marco);
+    }
+  </script>
+</body>
+</html>
