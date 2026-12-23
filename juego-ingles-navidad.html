@@ -89,6 +89,8 @@
     .musica { margin-top: 12px; background: rgba(255,255,255,.55); border: 2px dashed var(--navy); border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
     .musica a { color: var(--navy); font-weight: 700; margin-right: 12px; }
     .musica iframe { margin-top: 6px; border-radius: 12px; }
+    .video { position: relative; padding-bottom: 56.25%; height: 0; margin: 8px 0; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; margin: 0; }
 
     .hoja { background: var(--crema); border: 2px solid var(--navy); border-radius: 10px; padding: 14px; margin-top: 14px; }
     .frase { margin: 0 0 14px; font-size: 1.12rem; line-height: 2.2; }
@@ -214,7 +216,7 @@ const RONDAS = [
     tipo: 'fill', color: 'var(--rosa)', stickers: '💔🎁',
     titulo: 'Last Christmas', tema: 'Verbos básicos',
     consigna: 'Completa los versos de la canción. Fíjate en cuándo pasa cada cosa: antes, o después.',
-    cancion: { q: 'Wham! Last Christmas', embed: '' },
+    cancion: { q: 'Wham! Last Christmas', embed: '', yt: 'E8gmARGvPlI' },
     frases: [
       { a: 'Last Christmas, I', r: 'gave', b: 'you my heart.', pista: '«Last Christmas» fue antes: pasado de give.' },
       { a: 'I', r: 'kept', b: 'my distance, but you still catch my eye.', pista: 'Pasado de keep (mantener).' },
@@ -227,7 +229,7 @@ const RONDAS = [
     tipo: 'fill', color: 'var(--lila)', stickers: '🎄🎤',
     titulo: 'All I Want for Christmas Is You', tema: 'Verbos básicos',
     consigna: 'Verbos de querer, necesitar y preocuparse. Completa los versos.',
-    cancion: { q: 'Mariah Carey All I Want for Christmas Is You', embed: '' },
+    cancion: { q: 'Mariah Carey All I Want for Christmas Is You', embed: '', yt: 'yXQViqx6GMY' },
     frases: [
       { a: 'I don\'t', r: 'want', b: 'a lot for Christmas.', pista: 'Querer. Después de «don\'t» va el verbo base.' },
       { a: 'There is just one thing I', r: 'need', b: '.', pista: 'Necesitar.' },
@@ -240,7 +242,7 @@ const RONDAS = [
     tipo: 'fill', color: 'var(--amarillo)', stickers: '🦌🔴',
     titulo: 'Rudolph the Red-Nosed Reindeer', tema: 'Adjetivos y verbos',
     consigna: 'Un adjetivo describe cómo es algo (shiny = brillante). Completa los versos.',
-    cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '' },
+    cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '', yt: '17vAzrb_8vM' },
     frases: [
       { a: 'Rudolph the red-nosed reindeer had a very', r: 'shiny', b: 'nose.', pista: 'Describe la nariz: brillante.' },
       { a: 'All of the other reindeer used to', r: 'laugh', b: 'and call him names.', pista: 'Una acción: reírse.' },
@@ -253,7 +255,7 @@ const RONDAS = [
     tipo: 'fill', color: 'var(--gris)', stickers: '⛄☕',
     titulo: 'It\'s the Most Wonderful Time of the Year', tema: 'Adjetivos y superlativos',
     consigna: '«The most…» y «-est» significan «el más…». Completa los versos.',
-    cancion: { q: 'Andy Williams It\'s the Most Wonderful Time of the Year', embed: '' },
+    cancion: { q: 'Andy Williams It\'s the Most Wonderful Time of the Year', embed: '', yt: 'cbZTfrhcamA' },
     frases: [
       { a: 'It\'s the most', r: 'wonderful', b: 'time of the year.', pista: 'Maravilloso.' },
       { a: 'It\'s the hap-', r: 'happiest', b: 'season of all.', pista: '«of all» = de todas: el más feliz (-est).' },
@@ -266,7 +268,7 @@ const RONDAS = [
     tipo: 'fill', color: 'var(--rosa)', stickers: '🦌⚖️',
     titulo: 'Comparative time', tema: 'Comparativos',
     consigna: 'Comparar es decir «más que». Palabra corta: -er than. Palabra larga: more … than. Good es especial.',
-    cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '' },
+    cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '', yt: '17vAzrb_8vM' },
     frases: [
       { a: 'Rudolph\'s nose is', r: 'brighter', b: 'than a candle.', pista: 'bright es corta: bright + er.' },
       { a: 'My sweater is', r: 'warmer', b: 'than yours.', pista: 'warm es corta: warm + er.' },
@@ -378,7 +380,11 @@ function cargarRonda(i) {
   m.innerHTML = '🎧 <b>Pon la canción:</b> ' +
     '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">Spotify</a>' +
     '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">YouTube</a>';
-  if (emb) {
+  if (r.cancion.yt) {
+    m.innerHTML = '🎧 <b>Escucha mientras juegas</b>' +
+      '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + r.cancion.yt + '?rel=0" title="' + r.cancion.q.replace(/"/g, '') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+      '<a href="https://www.youtube.com/watch?v=' + r.cancion.yt + '" target="_blank" rel="noopener">Abrir en YouTube</a>';
+  } else if (emb) {
     m.innerHTML = '🎧 <b>Escucha mientras juegas</b>' +
       '<iframe src="' + emb + '" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
   }
