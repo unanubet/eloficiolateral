@@ -158,7 +158,7 @@
           <span>Rudolph the Red-Nosed Reindeer</span>
           <span>It's the Most Wonderful Time of the Year</span>
         </div>
-        <p>Cinco rondas para repasar la clase: <b>verbos</b>, <b>comparativos</b> y <b>adjetivos</b>. Arrastra cada palabra a su lugar (o tócala y luego toca el hueco, si estás en el celular).</p>
+        <p>Cinco rondas con versos de las canciones para repasar <b>verbos</b>, <b>adjetivos</b> y <b>comparativos</b>. Arrastra cada palabra a su lugar (o tócala y luego toca el hueco, si estás en el celular).</p>
         <p><i>Pon la canción de cada ronda mientras juegas.</i></p>
         <button class="btn" id="empezar">Empezar</button>
       </div>
@@ -212,65 +212,60 @@
 const RONDAS = [
   {
     tipo: 'fill', color: 'var(--rosa)', stickers: '💔🎁',
-    titulo: 'Last Christmas', tema: 'Verbos en pasado',
-    consigna: 'Todo esto pasó el año pasado. Elige el verbo en pasado que calza.',
+    titulo: 'Last Christmas', tema: 'Verbos básicos',
+    consigna: 'Completa los versos de la canción. Fíjate en cuándo pasa cada cosa: antes, o después.',
     cancion: { q: 'Wham! Last Christmas', embed: '' },
     frases: [
-      { a: 'Last Christmas, I', r: 'gave', b: 'you a present.', pista: 'Pasado de give: gave.' },
-      { a: 'She', r: 'danced', b: 'at the party all night.', pista: 'Verbo regular: dance + d.' },
-      { a: 'He', r: 'felt', b: 'the cold wind on his face.', pista: 'Pasado irregular de feel: felt.' },
-      { a: 'We', r: 'waited', b: 'for the bus in the snow.', pista: 'Verbo regular: wait + ed.' },
-      { a: 'You', r: 'sent', b: 'me a card, remember?', pista: 'Pasado irregular de send: sent.' }
+      { a: 'Last Christmas, I', r: 'gave', b: 'you my heart.', pista: '«Last Christmas» fue antes: pasado de give.' },
+      { a: 'I', r: 'kept', b: 'my distance, but you still catch my eye.', pista: 'Pasado de keep (mantener).' },
+      { a: 'Me, I guess I was a shoulder to', r: 'cry', b: 'on.', pista: 'Después de «to» va el verbo base: llorar.' },
+      { a: 'This year, I\'ll', r: 'give', b: 'it to someone special.', pista: 'Después de «I\'ll» (futuro) va el verbo base.' }
     ],
-    extras: ['give', 'wait']
+    extras: ['gives']
   },
   {
     tipo: 'fill', color: 'var(--lila)', stickers: '🎄🎤',
-    titulo: 'All I Want for Christmas Is You', tema: 'Verbos en presente',
-    consigna: 'Presente simple. Ojo con la -s cuando habla «he», «she» o «it».',
+    titulo: 'All I Want for Christmas Is You', tema: 'Verbos básicos',
+    consigna: 'Verbos de querer, necesitar y preocuparse. Completa los versos.',
     cancion: { q: 'Mariah Carey All I Want for Christmas Is You', embed: '' },
     frases: [
-      { a: 'All I', r: 'want', b: 'for Christmas is a hug.', pista: 'Con «I» el verbo va sin -s.' },
-      { a: 'She', r: 'holds', b: 'her mum\'s hand.', pista: 'Con «she» el verbo lleva -s.' },
-      { a: 'He', r: 'makes', b: 'a wish every December.', pista: 'Con «he» el verbo lleva -s.' },
-      { a: 'We', r: 'love', b: 'Christmas songs.', pista: 'Con «we» el verbo va sin -s.' },
-      { a: 'My cat', r: 'sleeps', b: 'under the tree.', pista: '«My cat» = it → lleva -s.' }
+      { a: 'I don\'t', r: 'want', b: 'a lot for Christmas.', pista: 'Querer. Después de «don\'t» va el verbo base.' },
+      { a: 'There is just one thing I', r: 'need', b: '.', pista: 'Necesitar.' },
+      { a: 'I don\'t', r: 'care', b: 'about the presents underneath the Christmas tree.', pista: 'Importar / preocuparse.' },
+      { a: 'I don\'t need to', r: 'hang', b: 'my stocking there upon the fireplace.', pista: 'Colgar (la media de Navidad).' }
     ],
-    extras: ['hold', 'make']
+    extras: ['wants']
   },
   {
     tipo: 'fill', color: 'var(--amarillo)', stickers: '🦌🔴',
-    titulo: 'Rudolph the Red-Nosed Reindeer', tema: 'Comparativos',
-    consigna: 'Adjetivos cortos: -er than. Largos: more … than. Y hay dos rebeldes (better, worse).',
+    titulo: 'Rudolph the Red-Nosed Reindeer', tema: 'Adjetivos y verbos',
+    consigna: 'Un adjetivo describe cómo es algo (shiny = brillante). Completa los versos.',
     cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '' },
     frases: [
-      { a: 'Rudolph\'s nose is', r: 'brighter', b: 'than a candle.', pista: 'Adjetivo corto: bright → brighter.' },
-      { a: 'The sleigh is', r: 'faster', b: 'than a bike.', pista: 'Adjetivo corto: fast → faster.' },
-      { a: 'Winter is', r: 'colder', b: 'than summer.', pista: 'Adjetivo corto: cold → colder.' },
-      { a: 'Santa\'s bag is', r: 'bigger', b: 'than my backpack.', pista: 'big → se duplica la g: bigger.' },
-      { a: 'Christmas dinner is', r: 'better', b: 'than a sandwich.', pista: 'Irregular: good → better.' },
-      { a: 'The tree with lights is', r: 'more beautiful', b: 'than the bare tree.', pista: 'Adjetivo largo: more + adjetivo.' }
+      { a: 'Rudolph the red-nosed reindeer had a very', r: 'shiny', b: 'nose.', pista: 'Describe la nariz: brillante.' },
+      { a: 'All of the other reindeer used to', r: 'laugh', b: 'and call him names.', pista: 'Una acción: reírse.' },
+      { a: 'Then one', r: 'foggy', b: 'Christmas Eve, Santa came to say…', pista: 'Describe la noche: con niebla.' },
+      { a: 'Rudolph, with your nose so', r: 'bright', b: ', won\'t you guide my sleigh tonight?', pista: 'Describe la nariz: brillante, luminosa.' }
     ],
-    extras: ['more bright', 'gooder']
+    extras: ['sleepy']
   },
   {
     tipo: 'fill', color: 'var(--gris)', stickers: '⛄☕',
-    titulo: 'It\'s the Most Wonderful Time of the Year', tema: 'Adjetivos',
-    consigna: 'Elige el adjetivo que describe mejor cada frase.',
+    titulo: 'It\'s the Most Wonderful Time of the Year', tema: 'Adjetivos y superlativos',
+    consigna: '«The most…» y «-est» significan «el más…». Completa los versos.',
     cancion: { q: 'Andy Williams It\'s the Most Wonderful Time of the Year', embed: '' },
     frases: [
-      { a: 'It\'s the', r: 'wonderful', b: 'time of the year.', pista: 'Va antes del sustantivo «time».' },
-      { a: 'The kids are', r: 'excited', b: 'on Christmas morning.', pista: 'Cómo se sienten: emocionados.' },
-      { a: 'Hot chocolate keeps me', r: 'warm', b: 'on a cold night.', pista: 'Lo contrario de cold.' },
-      { a: 'Grandma\'s house is small but', r: 'cozy', b: '.', pista: 'Chiquita y calentita: cozy.' },
-      { a: 'The streets are', r: 'snowy', b: 'at night.', pista: 'Cubiertas de nieve: snowy.' }
+      { a: 'It\'s the most', r: 'wonderful', b: 'time of the year.', pista: 'Maravilloso.' },
+      { a: 'It\'s the hap-', r: 'happiest', b: 'season of all.', pista: '«of all» = de todas: el más feliz (-est).' },
+      { a: '', r: 'Scary', b: 'ghost stories and tales of the glories…', pista: 'Que dan miedo.' },
+      { a: '…of Christmases long,', r: 'long', b: 'ago.', pista: 'Hace mucho, mucho tiempo.' }
     ],
-    extras: ['happily', 'wonder']
+    extras: ['happy']
   },
   {
     tipo: 'sort', color: 'var(--rosa-medio)', stickers: '🎅🎁',
     titulo: 'Final boss', tema: 'Verbo · Adjetivo · Comparativo',
-    consigna: 'Último desafío: manda cada palabra a su caja.',
+    consigna: 'Palabras de las canciones. Manda cada una a su caja. (Comparativo = más que algo: brighter than…)',
     cancion: { q: 'Christmas songs playlist', embed: '' },
     cajas: [
       { cat: 'v', nombre: 'Verb', nota: 'acción' },
@@ -278,16 +273,15 @@ const RONDAS = [
       { cat: 'c', nombre: 'Comparative', nota: '… than' }
     ],
     palabras: [
-      { w: 'gave', cat: 'v', pista: '«gave» es el pasado de give: una acción.' },
-      { w: 'sleeps', cat: 'v', pista: '«sleeps» es una acción (sleep + s).' },
-      { w: 'danced', cat: 'v', pista: '«danced» es una acción en pasado.' },
-      { w: 'merry', cat: 'a', pista: '«merry» describe cómo es algo: adjetivo.' },
-      { w: 'cozy', cat: 'a', pista: '«cozy» describe un lugar: adjetivo.' },
-      { w: 'wonderful', cat: 'a', pista: '«wonderful» describe: adjetivo.' },
-      { w: 'brighter', cat: 'c', pista: 'bright + er → compara: comparativo.' },
-      { w: 'colder', cat: 'c', pista: 'cold + er → compara: comparativo.' },
-      { w: 'more beautiful', cat: 'c', pista: 'more + adjetivo largo → comparativo.' },
-      { w: 'better', cat: 'c', pista: 'Comparativo irregular de good.' }
+      { w: 'gave', cat: 'v', pista: '«gave» es una acción (pasado de give).' },
+      { w: 'need', cat: 'v', pista: '«need» es una acción: necesitar.' },
+      { w: 'cry', cat: 'v', pista: '«cry» es una acción: llorar.' },
+      { w: 'shiny', cat: 'a', pista: '«shiny» describe la nariz: adjetivo.' },
+      { w: 'scary', cat: 'a', pista: '«scary» describe las historias: adjetivo.' },
+      { w: 'foggy', cat: 'a', pista: '«foggy» describe la noche: adjetivo.' },
+      { w: 'brighter', cat: 'c', pista: 'bright + er: más brillante. Comparativo.' },
+      { w: 'shinier', cat: 'c', pista: 'shiny → shinier: más brillante. Comparativo.' },
+      { w: 'happier', cat: 'c', pista: 'happy → happier: más feliz. Comparativo.' }
     ]
   }
 ];
