@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Review · Juego de inglés · El Oficio Lateral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kranky&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'SensaWild Fill';
+      src: url('Fuentes/SensaWild-Fill.woff2') format('woff2'),
+           url('Fuentes/SensaWild-Fill.woff') format('woff');
+      font-display: swap;
+    }
+    :root {
+      --rosa: #f2aed5; --rosa-medio: #c075a8; --rosa-oscuro: #8f4a7a;
+      --lila: #b6a2d6; --amarillo: #f2d675; --gris: #b3c4d6;
+      --navy: #2a2a35; --crema: #fdf8f4;
+      --c: var(--rosa);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--crema); color: var(--navy);
+      font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.5;
+      min-height: 100vh; overflow-x: hidden;
+    }
+    #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    #nieve span {
+      position: absolute; top: -2rem; color: var(--rosa); opacity: .55;
+      animation: caer linear infinite;
+    }
+    @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #nieve { display: none; } * { animation: none !important; } }
+
+    .envoltura { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 14px 14px 60px; }
+    .volver { display: inline-block; font-size: .9rem; color: var(--rosa-oscuro); margin-bottom: 10px; }
+
+    /* barra superior */
+    .barra {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--navy); color: var(--crema); padding: 8px 12px; border-radius: 10px;
+      font-size: .95rem; position: sticky; top: 8px; z-index: 5;
+    }
+    .progreso { flex: 1; min-width: 120px; height: 10px; background: #44445a; border-radius: 6px; overflow: hidden; }
+    .progreso i { display: block; height: 100%; width: 0; background: var(--rosa); transition: width .4s; }
+    .barra button { background: none; border: 0; color: var(--crema); font-size: 1.1rem; cursor: pointer; }
+    .puntos b { color: var(--amarillo); font-size: 1.15rem; }
+
+    /* pantallas */
+    .pantalla { display: none; margin-top: 16px; }
+    .pantalla.activa { display: block; }
+
+    .portada {
+      background: var(--rosa); border: 3px solid var(--navy); border-radius: 14px;
+      padding: 28px 20px; text-align: center; box-shadow: 6px 6px 0 var(--navy);
+    }
+    .portada h1 { font-family: 'Kranky', cursive; font-weight: normal; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1.05; letter-spacing: 1px; }
+    .portada p { margin: 12px auto 0; max-width: 34em; }
+    .canciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 6px; }
+    .canciones span { background: var(--crema); border: 2px solid var(--navy); border-radius: 20px; padding: 3px 12px; font-style: italic; font-size: .92rem; }
+    .cinta {
+      display: inline-block; background: var(--amarillo); border: 2px solid var(--navy);
+      padding: 2px 14px; transform: rotate(-3deg); font-family: 'Kranky', cursive; margin-bottom: 14px;
+    }
+
+    .btn {
+      font-family: 'SensaWild Fill', cursive; font-size: 1.35rem; letter-spacing: 1px;
+      background: var(--navy); color: var(--crema); border: 0; border-radius: 10px;
+      padding: 10px 26px; cursor: pointer; margin-top: 18px; box-shadow: 4px 4px 0 var(--rosa-oscuro);
+    }
+    .btn:hover { transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--rosa-oscuro); }
+
+    /* ronda */
+    .bloque { background: var(--c); border: 3px solid var(--navy); border-radius: 14px; padding: 16px; box-shadow: 6px 6px 0 var(--navy); }
+    .cabeza { display: flex; align-items: center; gap: 14px; }
+    .sticker {
+      flex: none; background: #fff; border: 3px solid var(--navy); padding: 6px 10px; font-size: 2.2rem;
+      transform: rotate(-5deg); border-radius: 6px; box-shadow: 3px 3px 0 var(--navy); white-space: nowrap;
+    }
+    .cabeza small { text-transform: uppercase; letter-spacing: 2px; font-size: .72rem; }
+    .cabeza h2 { font-family: 'Kranky', cursive; font-weight: normal; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.1; font-style: italic; }
+    .tema { display: inline-block; background: var(--navy); color: var(--crema); padding: 0 10px; border-radius: 4px; font-size: .85rem; margin-top: 4px; }
+    .consigna { margin: 12px 0 0; font-style: italic; }
+
+    .musica { margin-top: 12px; background: rgba(255,255,255,.55); border: 2px dashed var(--navy); border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+    .musica a { color: var(--navy); font-weight: 700; margin-right: 12px; }
+    .musica iframe { margin-top: 6px; border-radius: 12px; }
+
+    .hoja { background: var(--crema); border: 2px solid var(--navy); border-radius: 10px; padding: 14px; margin-top: 14px; }
+    .frase { margin: 0 0 14px; font-size: 1.12rem; line-height: 2.2; }
+    .slot {
+      display: inline-block; min-width: 7.5em; height: 2em; vertical-align: middle; padding: 0 10px;
+      background: #fff; border: 2px dashed var(--rosa-oscuro); border-radius: 8px;
+      font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--navy); cursor: pointer;
+    }
+    .slot.ok { border: 2px solid #3d8b5f; background: #d9f2e3; cursor: default; }
+    .slot.mal { animation: tiembla .4s; border-color: #c0392b; background: #fbe0dc; }
+    @keyframes tiembla { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+    .banco { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding: 12px; background: rgba(255,255,255,.55); border-radius: 10px; min-height: 64px; }
+    .chip {
+      font-family: 'Lora', serif; font-weight: 700; font-size: 1.05rem;
+      background: var(--navy); color: var(--crema); border: 2px solid var(--navy); border-radius: 8px;
+      padding: 7px 14px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+      box-shadow: 3px 3px 0 var(--rosa-oscuro);
+    }
+    .chip.sel { background: var(--amarillo); color: var(--navy); transform: translateY(-3px); }
+    .chip.arrastrando { opacity: .3; }
+    .chip.usado { opacity: .22; cursor: default; box-shadow: none; pointer-events: none; }
+    .chip.fantasma { position: fixed; z-index: 99; pointer-events: none; transform: translate(-50%, -50%) rotate(-4deg); box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
+
+    .cajas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .caja { background: var(--crema); border: 3px dashed var(--navy); border-radius: 10px; padding: 8px; min-height: 140px; cursor: pointer; }
+    .caja h3 { font-family: 'Kranky', cursive; font-weight: normal; font-size: 1.1rem; text-align: center; }
+    .caja small { display: block; text-align: center; font-size: .75rem; font-style: italic; margin-bottom: 6px; }
+    .caja .lista { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+    .caja .lista .chip { cursor: default; font-size: .9rem; padding: 3px 10px; box-shadow: none; background: #3d8b5f; border-color: #3d8b5f; }
+    .caja.mal { animation: tiembla .4s; border-color: #c0392b; }
+    @media (max-width: 520px) { .cajas { grid-template-columns: 1fr; } .caja { min-height: 90px; } }
+
+    .aviso { margin-top: 12px; min-height: 1.6em; font-weight: 700; }
+    .aviso.bien { color: #256b45; }
+    .aviso.mal { color: #a8281a; }
+
+    .fin-ronda { display: none; text-align: center; }
+    .fin-ronda.visible { display: block; }
+
+    .resultado { text-align: center; }
+    .resultado .gran { font-family: 'Kranky', cursive; font-size: clamp(3rem, 14vw, 5rem); line-height: 1; }
+    footer { margin-top: 26px; text-align: center; font-size: .82rem; color: var(--rosa-oscuro); }
+  </style>
+</head>
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <div class="envoltura">
+    <a class="volver" href="index.html">← volver a El Oficio Lateral</a>
+
+    <div class="barra">
+      <span class="puntos">⭐ <b id="puntos">0</b> pts</span>
+      <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+      <span id="rondaTxt">Ronda 0/5</span>
+      <button id="sonido" title="Sonidos del juego (sí / no)" aria-label="Activar o silenciar sonidos del juego">🔔</button>
+    </div>
+
+    <!-- PORTADA -->
+    <section id="portada" class="pantalla activa">
+      <div class="portada">
+        <span class="cinta">review time!</span>
+        <h1>cHrIsTmAs<br>rEvIeW</h1>
+        <div class="canciones">
+          <span>Last Christmas</span>
+          <span>All I Want for Christmas Is You</span>
+          <span>Rudolph the Red-Nosed Reindeer</span>
+          <span>It's the Most Wonderful Time of the Year</span>
+        </div>
+        <p>Cinco rondas para repasar la clase: <b>verbos</b>, <b>comparativos</b> y <b>adjetivos</b>. Arrastra cada palabra a su lugar (o tócala y luego toca el hueco, si estás en el celular).</p>
+        <p><i>Pon la canción de cada ronda mientras juegas.</i></p>
+        <button class="btn" id="empezar">Empezar</button>
+      </div>
+    </section>
+
+    <!-- RONDA -->
+    <section id="ronda" class="pantalla">
+      <div class="bloque" id="bloque">
+        <div class="cabeza">
+          <div class="sticker" id="sticker"></div>
+          <div>
+            <small id="num"></small>
+            <h2 id="titulo"></h2>
+            <span class="tema" id="tema"></span>
+          </div>
+        </div>
+        <p class="consigna" id="consigna"></p>
+        <div class="musica" id="musica"></div>
+        <div class="hoja" id="hoja"></div>
+        <div class="banco" id="banco" aria-label="Palabras disponibles"></div>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+        <div class="fin-ronda" id="finRonda">
+          <button class="btn" id="siguiente">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="final" class="pantalla">
+      <div class="portada resultado">
+        <span class="cinta">the end</span>
+        <div class="gran" id="granPuntos"></div>
+        <p id="mensajeFinal"></p>
+        <button class="btn" id="otraVez">Jugar de nuevo</button>
+      </div>
+    </section>
+
+    <footer>El Oficio Lateral · Clase de inglés</footer>
+  </div>
+
+<script>
+/* =========================================================
+   CÓMO EDITAR ESTE JUEGO
+   - Para que la canción se escuche DENTRO del juego, pega el link de
+     Spotify de la canción en "embed" (el que sale en Compartir →
+     Insertar, o el normal: https://open.spotify.com/track/XXXX).
+     Si lo dejas vacío, aparecen links que buscan la canción.
+   - Las frases viven en RONDAS: a (antes del hueco), r (respuesta),
+     b (después del hueco), pista (se muestra si se equivocan).
+   ========================================================= */
+const RONDAS = [
+  {
+    tipo: 'fill', color: 'var(--rosa)', stickers: '💔🎁',
+    titulo: 'Last Christmas', tema: 'Verbos en pasado',
+    consigna: 'Todo esto pasó el año pasado. Elige el verbo en pasado que calza.',
+    cancion: { q: 'Wham! Last Christmas', embed: '' },
+    frases: [
+      { a: 'Last Christmas, I', r: 'gave', b: 'you a present.', pista: 'Pasado de give: gave.' },
+      { a: 'She', r: 'danced', b: 'at the party all night.', pista: 'Verbo regular: dance + d.' },
+      { a: 'He', r: 'felt', b: 'the cold wind on his face.', pista: 'Pasado irregular de feel: felt.' },
+      { a: 'We', r: 'waited', b: 'for the bus in the snow.', pista: 'Verbo regular: wait + ed.' },
+      { a: 'You', r: 'sent', b: 'me a card, remember?', pista: 'Pasado irregular de send: sent.' }
+    ],
+    extras: ['give', 'wait']
+  },
+  {
+    tipo: 'fill', color: 'var(--lila)', stickers: '🎄🎤',
+    titulo: 'All I Want for Christmas Is You', tema: 'Verbos en presente',
+    consigna: 'Presente simple. Ojo con la -s cuando habla «he», «she» o «it».',
+    cancion: { q: 'Mariah Carey All I Want for Christmas Is You', embed: '' },
+    frases: [
+      { a: 'All I', r: 'want', b: 'for Christmas is a hug.', pista: 'Con «I» el verbo va sin -s.' },
+      { a: 'She', r: 'holds', b: 'her mum\'s hand.', pista: 'Con «she» el verbo lleva -s.' },
+      { a: 'He', r: 'makes', b: 'a wish every December.', pista: 'Con «he» el verbo lleva -s.' },
+      { a: 'We', r: 'love', b: 'Christmas songs.', pista: 'Con «we» el verbo va sin -s.' },
+      { a: 'My cat', r: 'sleeps', b: 'under the tree.', pista: '«My cat» = it → lleva -s.' }
+    ],
+    extras: ['hold', 'make']
+  },
+  {
+    tipo: 'fill', color: 'var(--amarillo)', stickers: '🦌🔴',
+    titulo: 'Rudolph the Red-Nosed Reindeer', tema: 'Comparativos',
+    consigna: 'Adjetivos cortos: -er than. Largos: more … than. Y hay dos rebeldes (better, worse).',
+    cancion: { q: 'Rudolph the Red-Nosed Reindeer', embed: '' },
+    frases: [
+      { a: 'Rudolph\'s nose is', r: 'brighter', b: 'than a candle.', pista: 'Adjetivo corto: bright → brighter.' },
+      { a: 'The sleigh is', r: 'faster', b: 'than a bike.', pista: 'Adjetivo corto: fast → faster.' },
+      { a: 'Winter is', r: 'colder', b: 'than summer.', pista: 'Adjetivo corto: cold → colder.' },
+      { a: 'Santa\'s bag is', r: 'bigger', b: 'than my backpack.', pista: 'big → se duplica la g: bigger.' },
+      { a: 'Christmas dinner is', r: 'better', b: 'than a sandwich.', pista: 'Irregular: good → better.' },
+      { a: 'The tree with lights is', r: 'more beautiful', b: 'than the bare tree.', pista: 'Adjetivo largo: more + adjetivo.' }
+    ],
+    extras: ['more bright', 'gooder']
+  },
+  {
+    tipo: 'fill', color: 'var(--gris)', stickers: '⛄☕',
+    titulo: 'It\'s the Most Wonderful Time of the Year', tema: 'Adjetivos',
+    consigna: 'Elige el adjetivo que describe mejor cada frase.',
+    cancion: { q: 'Andy Williams It\'s the Most Wonderful Time of the Year', embed: '' },
+    frases: [
+      { a: 'It\'s the', r: 'wonderful', b: 'time of the year.', pista: 'Va antes del sustantivo «time».' },
+      { a: 'The kids are', r: 'excited', b: 'on Christmas morning.', pista: 'Cómo se sienten: emocionados.' },
+      { a: 'Hot chocolate keeps me', r: 'warm', b: 'on a cold night.', pista: 'Lo contrario de cold.' },
+      { a: 'Grandma\'s house is small but', r: 'cozy', b: '.', pista: 'Chiquita y calentita: cozy.' },
+      { a: 'The streets are', r: 'snowy', b: 'at night.', pista: 'Cubiertas de nieve: snowy.' }
+    ],
+    extras: ['happily', 'wonder']
+  },
+  {
+    tipo: 'sort', color: 'var(--rosa-medio)', stickers: '🎅🎁',
+    titulo: 'Final boss', tema: 'Verbo · Adjetivo · Comparativo',
+    consigna: 'Último desafío: manda cada palabra a su caja.',
+    cancion: { q: 'Christmas songs playlist', embed: '' },
+    cajas: [
+      { cat: 'v', nombre: 'Verb', nota: 'acción' },
+      { cat: 'a', nombre: 'Adjective', nota: 'describe' },
+      { cat: 'c', nombre: 'Comparative', nota: '… than' }
+    ],
+    palabras: [
+      { w: 'gave', cat: 'v', pista: '«gave» es el pasado de give: una acción.' },
+      { w: 'sleeps', cat: 'v', pista: '«sleeps» es una acción (sleep + s).' },
+      { w: 'danced', cat: 'v', pista: '«danced» es una acción en pasado.' },
+      { w: 'merry', cat: 'a', pista: '«merry» describe cómo es algo: adjetivo.' },
+      { w: 'cozy', cat: 'a', pista: '«cozy» describe un lugar: adjetivo.' },
+      { w: 'wonderful', cat: 'a', pista: '«wonderful» describe: adjetivo.' },
+      { w: 'brighter', cat: 'c', pista: 'bright + er → compara: comparativo.' },
+      { w: 'colder', cat: 'c', pista: 'cold + er → compara: comparativo.' },
+      { w: 'more beautiful', cat: 'c', pista: 'more + adjetivo largo → comparativo.' },
+      { w: 'better', cat: 'c', pista: 'Comparativo irregular de good.' }
+    ]
+  }
+];
+
+const $ = s => document.querySelector(s);
+const bien = ['Eso.', 'Justo ese.', 'Bien ahí.', 'Clavado.', 'Así mismo.'];
+let puntos = 0, idx = -1, sel = null, silencio = false, restantes = 0;
+const MAX = RONDAS.reduce((t, r) => t + (r.frases ? r.frases.length : r.palabras.length) * 10, 0);
+
+/* nieve */
+(function () {
+  const n = $('#nieve');
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('span');
+    s.textContent = '❄';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = 12 + Math.random() * 18 + 'px';
+    s.style.animationDuration = 9 + Math.random() * 12 + 's';
+    s.style.animationDelay = -Math.random() * 20 + 's';
+    n.appendChild(s);
+  }
+})();
+
+/* sonido */
+function beep(ok) {
+  if (silencio) return;
+  try {
+    const c = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)());
+    const notas = ok ? [660, 880] : [200, 150];
+    notas.forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = ok ? 'triangle' : 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(.08, c.currentTime + i * .1);
+      g.gain.exponentialRampToValueAtTime(.001, c.currentTime + i * .1 + .15);
+      o.connect(g); g.connect(c.destination);
+      o.start(c.currentTime + i * .1); o.stop(c.currentTime + i * .1 + .16);
+    });
+  } catch (e) {}
+}
+$('#sonido').onclick = e => { silencio = !silencio; e.currentTarget.textContent = silencio ? '🔕' : '🔔'; };
+
+function mostrar(id) {
+  document.querySelectorAll('.pantalla').forEach(p => p.classList.toggle('activa', p.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function sumar(n) { puntos += n; $('#puntos').textContent = puntos; }
+function aviso(txt, tipo) { const a = $('#aviso'); a.textContent = txt; a.className = 'aviso ' + (tipo || ''); }
+function barajar(a) { return a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); }
+function chip(w, cat) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = w; b.dataset.w = w;
+  if (cat) b.dataset.cat = cat;
+  return b;
+}
+
+function spotifyEmbed(url) {
+  const m = url.match(/track\/([A-Za-z0-9]+)/);
+  return m ? 'https://open.spotify.com/embed/track/' + m[1] + '?utm_source=generator&theme=0' : '';
+}
+
+function cargarRonda(i) {
+  idx = i;
+  const r = RONDAS[i];
+  $('#bloque').style.setProperty('--c', r.color);
+  $('#sticker').textContent = r.stickers;
+  $('#num').textContent = 'Ronda ' + (i + 1) + ' de ' + RONDAS.length;
+  $('#titulo').textContent = r.titulo;
+  $('#tema').textContent = r.tema;
+  $('#consigna').textContent = r.consigna;
+  $('#rondaTxt').textContent = 'Ronda ' + (i + 1) + '/' + RONDAS.length;
+  $('#barra').style.width = (i / RONDAS.length * 100) + '%';
+  $('#finRonda').classList.remove('visible');
+  $('#siguiente').textContent = i === RONDAS.length - 1 ? 'Ver resultado' : 'Siguiente';
+  aviso('');
+  sel = null;
+
+  // música
+  const m = $('#musica');
+  const emb = r.cancion.embed ? spotifyEmbed(r.cancion.embed) : '';
+  const q = encodeURIComponent(r.cancion.q);
+  m.innerHTML = '🎧 <b>Pon la canción:</b> ' +
+    '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">Spotify</a>' +
+    '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">YouTube</a>';
+  if (emb) {
+    m.innerHTML = '🎧 <b>Escucha mientras juegas</b>' +
+      '<iframe src="' + emb + '" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+  }
+
+  const hoja = $('#hoja'), banco = $('#banco');
+  hoja.innerHTML = ''; banco.innerHTML = '';
+
+  if (r.tipo === 'fill') {
+    restantes = r.frases.length;
+    r.frases.forEach(f => {
+      const p = document.createElement('p'); p.className = 'frase';
+      p.append(f.a + ' ');
+      const s = document.createElement('button');
+      s.type = 'button'; s.className = 'slot'; s.dataset.r = f.r; s.dataset.f = 0; s.dataset.pista = f.pista;
+      s.setAttribute('aria-label', 'hueco');
+      p.append(s);
+      p.append(' ' + f.b);
+      hoja.appendChild(p);
+    });
+    barajar(r.frases.map(f => f.r).concat(r.extras || [])).forEach(w => banco.appendChild(chip(w)));
+  } else {
+    restantes = r.palabras.length;
+    const cajas = document.createElement('div'); cajas.className = 'cajas';
+    r.cajas.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'caja'; d.dataset.cat = c.cat;
+      d.innerHTML = '<h3>' + c.nombre + '</h3><small>' + c.nota + '</small><div class="lista"></div>';
+      cajas.appendChild(d);
+    });
+    hoja.appendChild(cajas);
+    barajar(r.palabras).forEach(p => {
+      const c = chip(p.w, p.cat); c.dataset.pista = p.pista; c.dataset.f = 0;
+      banco.appendChild(c);
+    });
+  }
+  mostrar('ronda');
+}
+
+function seleccionar(c) {
+  if (sel === c) { c.classList.remove('sel'); sel = null; return; }
+  if (sel) sel.classList.remove('sel');
+  sel = c; c.classList.add('sel');
+}
+
+function soltar(c, d) {
+  if (d.classList.contains('ok')) return;
+  const esSlot = d.classList.contains('slot');
+  const acierto = esSlot ? d.dataset.r === c.dataset.w : d.dataset.cat === c.dataset.cat;
+  if (sel) { sel.classList.remove('sel'); sel = null; }
+
+  if (acierto) {
+    const fallos = +(esSlot ? d.dataset.f : c.dataset.f);
+    sumar(Math.max(4, 10 - 3 * fallos));
+    if (esSlot) {
+      d.textContent = c.dataset.w; d.classList.add('ok');
+      c.classList.add('usado');
+    } else {
+      c.classList.add('usado');
+      const n = c.cloneNode(true); n.classList.remove('usado');
+      d.querySelector('.lista').appendChild(n);
+    }
+    beep(true);
+    aviso(bien[Math.floor(Math.random() * bien.length)], 'bien');
+    if (--restantes === 0) terminarRonda();
+  } else {
+    if (esSlot) d.dataset.f = +d.dataset.f + 1; else c.dataset.f = +c.dataset.f + 1;
+    d.classList.add('mal');
+    setTimeout(() => d.classList.remove('mal'), 450);
+    beep(false);
+    const pista = esSlot ? d.dataset.pista : c.dataset.pista;
+    aviso('Mmm, esa no. Pista: ' + pista, 'mal');
+  }
+}
+
+function terminarRonda() {
+  aviso('Ronda lista. Puedes volver a poner la canción si quieres.', 'bien');
+  $('#finRonda').classList.add('visible');
+  $('#finRonda').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* arrastrar: ratón y dedo (también funciona tocar la palabra y luego el hueco) */
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('#banco .chip');
+  if (!c || c.classList.contains('usado')) return;
+  e.preventDefault();
+  const sx = e.clientX, sy = e.clientY;
+  let g = null, movido = false;
+  const mover = ev => {
+    if (!movido && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) {
+      movido = true;
+      g = c.cloneNode(true); g.classList.add('fantasma'); g.classList.remove('sel');
+      document.body.appendChild(g); c.classList.add('arrastrando');
+    }
+    if (g) { g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px'; }
+  };
+  const fin = ev => {
+    removeEventListener('pointermove', mover);
+    removeEventListener('pointerup', fin);
+    removeEventListener('pointercancel', fin);
+    if (movido) {
+      g.remove(); c.classList.remove('arrastrando');
+      const d = document.elementFromPoint(ev.clientX, ev.clientY);
+      const dest = d && d.closest('.slot, .caja');
+      if (dest) soltar(c, dest);
+    } else { seleccionar(c); }
+  };
+  addEventListener('pointermove', mover);
+  addEventListener('pointerup', fin);
+  addEventListener('pointercancel', fin);
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('#banco .chip');
+  if (c && e.detail === 0 && !c.classList.contains('usado')) { seleccionar(c); return; } // teclado
+  const d = e.target.closest('.slot, .caja');
+  if (d && sel) soltar(sel, d);
+});
+
+$('#empezar').onclick = () => { puntos = 0; sumar(0); cargarRonda(0); };
+$('#siguiente').onclick = () => { idx + 1 < RONDAS.length ? cargarRonda(idx + 1) : terminar(); };
+$('#otraVez').onclick = () => { puntos = 0; sumar(0); cargarRonda(0); };
+
+function terminar() {
+  $('#barra').style.width = '100%';
+  $('#rondaTxt').textContent = 'Fin';
+  const pct = puntos / MAX;
+  $('#granPuntos').textContent = puntos + ' / ' + MAX;
+  $('#mensajeFinal').textContent =
+    pct > .9 ? 'Casi sin errores. Santa te debe un regalo.' :
+    pct > .7 ? 'Muy bien. Un par de tropiezos, nada grave: vuelve a jugar para pulirlos.' :
+    pct > .45 ? 'Vas por buen camino. Juega otra vez y fíjate en las pistas.' :
+    'Esto es repaso, no examen. Otra vuelta y verás cómo sube.';
+  mostrar('final');
+}
+</script>
+</body>
+</html>
