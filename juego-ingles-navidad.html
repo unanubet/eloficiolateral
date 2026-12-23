@@ -14,6 +14,12 @@
            url('Fuentes/SensaWild-Fill.woff') format('woff');
       font-display: swap;
     }
+    @font-face {
+      font-family: 'SensaWild Outline';
+      src: url('Fuentes/SensaWild-LineOutlineShade.woff2') format('woff2'),
+           url('Fuentes/SensaWild-LineOutlineShade.woff') format('woff');
+      font-display: swap;
+    }
     :root {
       --rosa: #f2aed5; --rosa-medio: #c075a8; --rosa-oscuro: #8f4a7a;
       --lila: #b6a2d6; --amarillo: #f2d675; --gris: #b3c4d6;
@@ -57,7 +63,7 @@
       background: var(--rosa); border: 3px solid var(--navy); border-radius: 14px;
       padding: 28px 20px; text-align: center; box-shadow: 6px 6px 0 var(--navy);
     }
-    .portada h1 { font-family: 'Kranky', cursive; font-weight: normal; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1.05; letter-spacing: 1px; }
+    .portada h1 { font-family: 'SensaWild Outline', cursive; font-weight: normal; color: var(--navy); font-size: clamp(2.8rem, 13vw, 5rem); line-height: 1; letter-spacing: .02em; margin: 4px 0 6px; }
     .portada p { margin: 12px auto 0; max-width: 34em; }
     .canciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 6px; }
     .canciones span { background: var(--crema); border: 2px solid var(--navy); border-radius: 20px; padding: 3px 12px; font-style: italic; font-size: .92rem; }
@@ -153,7 +159,7 @@
     <section id="portada" class="pantalla activa">
       <div class="portada">
         <span class="cinta">review time!</span>
-        <h1>cHrIsTmAs<br>rEvIeW</h1>
+        <h1>Christmas<br>Review</h1>
         <div class="canciones">
           <span>Last Christmas</span>
           <span>All I Want for Christmas Is You</span>
